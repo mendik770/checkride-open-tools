@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "question": "In straight, level, unaccelerated flight, how do lift and weight compare with each other?",
+      "options": [
+        "Lift and weight are equal",
+        "Lift is the larger force",
+        "Weight is the larger force"
+      ],
+      "correct": 0,
+      "explanation": "In unaccelerated level flight the opposing force pairs balance: lift equals weight and thrust equals drag.",
+      "source": {
+        "book": "PHAK",
+        "edition": "FAA-H-8083-25C",
+        "chapter": 5,
+        "section": "Forces Acting on the Aircraft",
+        "page": "5-2",
+        "quote": "In straight-and-level, unaccelerated flight, lift equals weight and thrust equals drag."
+      },
+      "acs": {
+        "area": "PA.I",
+        "task": "PA.I.F",
+        "element": null
+      },
+      "lesson": {
+        "chapter": 1,
+        "lesson_number": 1,
+        "lesson_title": "The Four Forces"
+      },
+      "difficulty": "foundation",
+      "status": "screening",
+      "author": "sample"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "question": "What happens to stall speed when landing flaps are deployed on a typical trainer?",
+      "options": [
+        "Stall speed increases with flaps",
+        "Stall speed decreases with flaps",
+        "Stall speed is unchanged by flaps"
+      ],
+      "correct": 1,
+      "explanation": "Flaps increase maximum lift coefficient, so the wing reaches the required lift at a lower airspeed and stall speed decreases.",
+      "source": {
+        "book": "PHAK",
+        "edition": "FAA-H-8083-25C",
+        "chapter": 5,
+        "section": "Aerodynamics of Flight",
+        "page": "5-8",
+        "quote": "Flaps increase the camber of the wing, raising the maximum lift coefficient."
+      },
+      "acs": {
+        "area": "PA.IV",
+        "task": "PA.IV.B",
+        "element": null
+      },
+      "lesson": {
+        "chapter": 1,
+        "lesson_number": 3,
+        "lesson_title": "Angle of Attack and the Stall"
+      },
+      "difficulty": "foundation",
+      "status": "screening",
+      "author": "sample"
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "question": "A wing stalls when the angle of attack exceeds what value, regardless of airspeed?",
+      "options": [
+        "The maximum climb angle value",
+        "The best glide angle of attack",
+        "The critical angle of attack"
+      ],
+      "correct": 2,
+      "explanation": "A stall occurs when the critical angle of attack is exceeded; it can happen at any airspeed, attitude, or power setting.",
+      "source": {
+        "book": "AFH",
+        "edition": "FAA-H-8083-3C",
+        "chapter": 5,
+        "section": "Stalls",
+        "page": "5-1",
+        "quote": "A stall occurs when the critical angle of attack is exceeded."
+      },
+      "acs": {
+        "area": "PA.VII",
+        "task": "PA.VII.A",
+        "element": null
+      },
+      "lesson": {
+        "chapter": 1,
+        "lesson_number": 3,
+        "lesson_title": "Angle of Attack and the Stall"
+      },
+      "difficulty": "foundation",
+      "status": "screening",
+      "author": "sample"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "$id": "https://checkridemastery.com/schemas/question.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "verified",
+              "live"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "verification"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "visual": {
+            "const": true
+          }
+        },
+        "required": [
+          "visual"
+        ]
+      },
+      "then": {
+        "properties": {
+          "asset": {
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset"
+        ]
+      }
+    }
+  ],
+  "description": "One PPL practice question. Content comes only from FAA books we hold (see ../PIPELINE.md). A question may not enter the live bank without a complete source citation incl. a verbatim quote, an ACS mapping, a lesson position in the ordered learning path, and a verification record.",
+  "properties": {
+    "acs": {
+      "additionalProperties": false,
+      "description": "Mapping to Private Pilot ACS FAA-S-ACS-6C. Element required before status=verified (enforced by validator, since some tasks are legitimately drilled at task level in draft).",
+      "properties": {
+        "area": {
+          "pattern": "^PA\\.(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)$",
+          "type": "string"
+        },
+        "element": {
+          "description": "Full element code, e.g. PA.I.C.K3i. Must start with the task code (validator checks consistency).",
+          "pattern": "^PA\\.(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\\.[A-Z]\\.(K|R|S)[0-9]+[a-z]?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task": {
+          "pattern": "^PA\\.(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\\.[A-Z]$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "area",
+        "task"
+      ],
+      "type": "object"
+    },
+    "asset": {
+      "description": "Path/URL of the chart/figure asset when visual=true.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "correct": {
+      "description": "Index into options. Position must be balanced across a batch (gate), and shuffled again at display time.",
+      "maximum": 2,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "difficulty": {
+      "description": "foundation = recall/understand one fact; application = compute or apply a rule; scenario = decide in a realistic situation.",
+      "enum": [
+        "foundation",
+        "application",
+        "scenario"
+      ],
+      "type": "string"
+    },
+    "explanation": {
+      "description": "Standalone teaching explanation: why the correct answer is right and why each distractor is wrong. Must not reference 'the passage/text above'.",
+      "maxLength": 900,
+      "minLength": 80,
+      "type": "string"
+    },
+    "id": {
+      "description": "Stable UUID. Never recycled, even if the question is quarantined.",
+      "format": "uuid",
+      "type": "string"
+    },
+    "lesson": {
+      "additionalProperties": false,
+      "description": "Position in the ordered learning path — questions are served in learning order, not shuffled across the whole bank. Chapter/lesson numbers refer to your curriculum map.",
+      "properties": {
+        "chapter": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "lesson_number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "lesson_title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chapter",
+        "lesson_number"
+      ],
+      "type": "object"
+    },
+    "options": {
+      "description": "Exactly 3 options (FAA written-test style). Distractors must match the correct answer's level of detail — see length-bias gate in tools/validate_questions.py.",
+      "items": {
+        "maxLength": 220,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "quarantine_reason": {
+      "description": "Required when status=quarantined (validator enforces).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "question": {
+      "description": "Original wording written from the FAA source passage. Never copied from a proprietary question bank.",
+      "maxLength": 600,
+      "minLength": 20,
+      "type": "string"
+    },
+    "source": {
+      "additionalProperties": false,
+      "description": "Complete, checkable citation to an FAA book we physically hold. 'Citation present' is not 'verified' — verification is recorded separately.",
+      "properties": {
+        "book": {
+          "description": "Current FAA books only. Cancelled AC 00-6B / AC 00-45H are NOT valid sources for new questions (weather cites AWH FAA-H-8083-28B).",
+          "enum": [
+            "PHAK",
+            "AFH",
+            "AIM",
+            "AWH",
+            "ACS",
+            "14 CFR Part 61",
+            "14 CFR Part 91"
+          ],
+          "type": "string"
+        },
+        "chapter": {
+          "description": "Chapter number/title as printed (e.g. 12 or 'Chapter 12 — Aviation Weather Services'). For 14 CFR use the part/subpart.",
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "edition": {
+          "description": "Exact edition held, incl. addenda. Page numbers are meaningless without it.",
+          "examples": [
+            "FAA-H-8083-25C + MOSAIC Addendum 2025-10-20",
+            "FAA-H-8083-3C + MOSAIC Addendum 2025-10-20",
+            "FAA-H-8083-28B",
+            "Basic 2025 + Chg 1-3 (eff. 2026-07-09)",
+            "FAA-S-ACS-6C",
+            "eCFR current (accessed YYYY-MM-DD)"
+          ],
+          "minLength": 3,
+          "type": "string"
+        },
+        "page": {
+          "description": "Printed page number (not PDF page). String form allowed for AIM-style pagination (e.g. '7-1-5').",
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "quote": {
+          "description": "Short verbatim quote from the cited page that proves the correct answer. This is the anchor a verifier checks; a citation without a quote does not pass screening.",
+          "maxLength": 600,
+          "minLength": 40,
+          "type": "string"
+        },
+        "section": {
+          "description": "Section heading as printed, or CFR section (e.g. '91.155').",
+          "minLength": 2,
+          "type": "string"
+        }
+      },
+      "required": [
+        "book",
+        "edition",
+        "chapter",
+        "section",
+        "page",
+        "quote"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "description": "draft → screening (auto gates) → verified (human/board checked against the book) → live. quarantined = pulled with a reason, never deleted silently.",
+      "enum": [
+        "draft",
+        "screening",
+        "verified",
+        "live",
+        "quarantined"
+      ],
+      "type": "string"
+    },
+    "verification": {
+      "additionalProperties": false,
+      "description": "Required when status is verified or live (see allOf). The verifier must not be the question's author.",
+      "properties": {
+        "date": {
+          "format": "date",
+          "type": "string"
+        },
+        "method": {
+          "description": "How the answer was confirmed against the FAA source.",
+          "enum": [
+            "quote-checked-against-book",
+            "independent-solve-then-quote-check",
+            "board-review"
+          ],
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "verifier": {
+          "minLength": 2,
+          "type": "string"
+        }
+      },
+      "required": [
+        "verifier",
+        "date",
+        "method"
+      ],
+      "type": "object"
+    },
+    "visual": {
+      "default": false,
+      "description": "True only if a real image/chart asset ships with the question. visual=true without an asset was the #1 quarantine cause in the legacy bank (84 questions).",
+      "type": "boolean"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Who wrote the question. verification.verifier must differ from author (validator enforces when both present)."
+    }
+  },
+  "required": [
+    "id",
+    "question",
+    "options",
+    "correct",
+    "explanation",
+    "source",
+    "acs",
+    "lesson",
+    "difficulty",
+    "status"
+  ],
+  "title": "Checkride Mastery — Question (content-system v1)",
+  "type": "object"
+}
